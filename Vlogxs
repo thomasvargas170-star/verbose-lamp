@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NuevosVlog – Valorant Style</title>
+    <style>
+        body { margin: 0; font-family: Arial, sans-serif; background: #0f0f1a; color: white; text-align: center; }
+        header { background: #ff4655; padding: 20px; font-size: 32px; font-weight: bold; letter-spacing: 2px; }
+        #uploadBtn { margin: 20px; padding: 12px 20px; background: #1f2333; border: 2px solid #ff4655; color: white; border-radius: 10px; cursor: pointer; font-size: 18px; }
+        #videos { margin-top: 25px; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding-bottom: 40px; }
+        .video-box { background: #1a1d29; padding: 15px; border-radius: 12px; width: 320px; box-shadow: 0 0 10px rgba(255, 70, 85, 0.4); }
+        video { width: 100%; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <header>NUEVOSVLOG – VALORANT STYLE</header>
+    <input type="file" id="uploadBtn" accept="video/*" multiple />
+    <div id="videos"></div>
+    <script>
+        const uploadBtn = document.getElementById("uploadBtn");
+        const videosDiv = document.getElementById("videos");
+        uploadBtn.addEventListener("change", function (event) {
+            const files = event.target.files;
+            for (let file of files) {
+                const url = URL.createObjectURL(file);
+                const box = document.createElement("div");
+                box.className = "video-box";
+                box.innerHTML = `<video controls src="${url}"></video><p>${file.name}</p>`;
+                videosDiv.appendChild(box);
+            }
+        });
+    </script>
+</body>
+</html>
